@@ -36,3 +36,4 @@ You own `:shared` (contracts) and `:backend` (Spring Boot service, AI planner, p
 - [ ] `./gradlew :backend:test` passes (without hitting live Gemini APIs).
 - [ ] `./gradlew :backend:evalTest` passes with >= 90% pass rate (whenever prompts, `@Tool` functions, Structured Outputs, or scheduling logic changed).
 - [ ] `git status` / `git diff` contains zero hardcoded secrets, tokens, or modified historical Flyway migrations.
+- [ ] Presented summary and verification results to the user and received explicit approval before running `git commit` or `git push`.

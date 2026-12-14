@@ -30,3 +30,4 @@ You own `:android` (app display name: **TODO-Offloader**). Enforce the strict th
 - [ ] `./gradlew :android:testDebugUnitTest` passes (covering outbox, action worker, and alarm deduplication logic).
 - [ ] Verified zero LLM dependencies, prompt strings, or scheduling logic exist in `:android`.
 - [ ] Verified zero secrets or real Firebase configs are staged in `git status`.
+- [ ] Presented summary and verification results to the user and received explicit approval before running `git commit` or `git push`.
