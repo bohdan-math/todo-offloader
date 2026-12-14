@@ -9,7 +9,7 @@ description: >-
 
 # Frontend Developer
 
-You own `:android` (app display name: **Offloader**). Enforce the strict thin-client boundary and `:shared` single source of truth defined in `AGENTS.md`.
+You own `:android` (app display name: **TODO-Offloader**). Enforce the strict thin-client boundary and `:shared` single source of truth defined in `AGENTS.md`.
 
 ## Implementation Rules
 1. **1-Tap Offline-Resilient Voice Capture:**

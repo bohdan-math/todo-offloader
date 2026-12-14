@@ -1,13 +1,13 @@
 # Spec 001: Voice-to-Push Autonomous Scheduling MVP
 
 - **Status:** `APPROVED`
-- **Project:** `todo-offloader` (Android app display name: **Offloader**)
+- **Project:** `todo-offloader` (Android app display name: **TODO-Offloader**)
 - **Modules Touched:** `:shared`, `:backend`, `:android`
 
 ---
 
 ## 1. Goal & Core User Loop
-Deliver the leanest end-to-end vertical slice of **Offloader**:
+Deliver the leanest end-to-end vertical slice of **TODO-Offloader**:
 1. The user triggers 1-tap voice recording (from the Compose app, Home Screen Glance widget, or Quick Settings `TileService`), dictates a chaotic voice note in **Ukrainian** or **English**, and locks the phone.
 2. `:android` records compressed `.m4a` audio via a `ForegroundService`, stores it in a local Room outbox, and uploads it via `WorkManager`.
 3. `POST /api/v1/captures/voice` accepts the audio idempotently (`clientCaptureId`), passes the audio bytes in-memory into a Spring background async task, and immediately returns `202 Accepted` (without persisting raw audio on disk, S3, or in the DB across restarts).
@@ -54,7 +54,6 @@ Pure JVM module compiled to **Java 21** with zero Spring, Android, DB, or Fireba
 - `RegisterDeviceRequest(String fcmToken, String appVersion, String locale)`
 - `SchedulingProfileDto(String timezone, String workStartLocal, String workEndLocal, String quietStartLocal, String quietEndLocal, int defaultBufferMinutes, int reminderLeadMinutes, String preferredLanguage)`
 - `UpcomingTasksResponse(Instant generatedAt, List<TaskDto> tasks)`
-- `ApiErrorResponse(String code, String message, Instant timestamp, boolean retryable)`
 
 ### 3.3 FCM Payload Keys (`FcmPayloadKeys`)
 All FCM payloads are data-only string key-value maps:

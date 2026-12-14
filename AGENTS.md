@@ -1,7 +1,7 @@
 # AGENTS.md — Project Constitution (`todo-offloader`)
 
 ## 1. Project Overview
-- **Repository:** `todo-offloader` (Android app display name: **Offloader**).
+- **Repository:** `todo-offloader` (Android app display name: **TODO-Offloader**).
 - **Goal:** Frictionless, personal, single-user Android-only AI task offloader and autonomous scheduler.
 - **Core Loop:** 1-tap voice capture (app / Quick Settings `TileService` / Glance widget) -> direct multimodal LLM audio ingestion -> conflict-aware scheduling & rebalancing -> data-only FCM push 10–15 minutes pre-start -> background interactive notification actions (`[Started]`, `[+30m]`, `[Reschedule]`).
 
@@ -15,7 +15,7 @@ Gradle multi-module monorepo using **Kotlin DSL**:
 
 | Module | Tech Stack | Responsibility |
 | :--- | :--- | :--- |
-| `:shared` | Pure JVM library (Java 21) | Shared API DTOs, enums, error envelope, and FCM payload key constants (`com.todooffloader.shared`). Zero Spring, Android, DB, or Firebase dependencies. |
+| `:shared` | Pure JVM library (Java 21) | Shared API DTOs, enums, and FCM payload key constants (`com.todooffloader.shared`). Zero Spring, Android, DB, or Firebase dependencies. |
 | `:backend` | Java 21+, Spring Boot 3.x, Spring AI (Gemini multimodal + `@Tool` + Structured Outputs), PostgreSQL 16+ + Flyway, JobRunr (PostgreSQL-backed), Firebase Admin SDK | Audio ingestion, AI planning/rebalancing, deterministic non-overlap enforcement, persistent push scheduling, data-only FCM dispatch. |
 | `:android` | Native Android (Kotlin), Jetpack Compose, Jetpack Glance, `TileService`, `ForegroundService` + `WorkManager`, Room, FCM (`FirebaseMessagingService` + `BroadcastReceiver` + `AlarmManager` fallback) | Thin UI & background capture/notification client. Offline-resilient `.m4a` queue and zero-UI-launch notification actions. |
 
@@ -28,6 +28,7 @@ Gradle multi-module monorepo using **Kotlin DSL**:
 - **Database Migrations:** Flyway versioned migrations are strictly immutable once applied. Never edit an existing migration.
 - **Push Notifications:** Always send **data-only** FCM messages (never include a top-level FCM `notification` block) so `:android` owns rendering, channel priority, localization, and action buttons consistently in foreground and background.
 - **JobRunr Lifecycle:** Always cancel any prior scheduled reminder job before replacing a reminder or moving a task out of `SCHEDULED`.
+- **Java Local Variables (`var`):** Prefer `var` for local variables instead of repeating the explicit type name wherever Java type inference allows it.
 
 ## 5. Hard Prohibitions
 - **No Secrets in Git:** Never commit API keys, Gemini credentials, Firebase service account JSON, real `google-services.json`, Bearer tokens, or DB passwords. Use environment variables / gitignored `local.properties` and document placeholders in `.env.example`.
@@ -72,5 +73,6 @@ Follow the sequence for every change: **First Make it Work → Then Make it Righ
 ### Testing & Delivery
 - **TDD for domain logic:** Write a failing test first, verify it fails for the expected reason, then write the smallest change to pass. If an honest test is impractical, do not write a fake one.
 - **Test behavior, not implementation:** Call code the way its consumer does and assert observable outcomes. If a test would still pass when the underlying functions returned nothing, delete it.
+- **One class, one test class:** Default to a 1:1 mapping (`Foo` -> `FooTest`) instead of grouping unrelated classes into a single omnibus test class; only deviate when an explicit exception is warranted.
 - **Verifiable units & clean context:** Sequence work into small, checkable increments. Keep the main thread focused and summarize bulk tool outputs.
-- **Git & reporting:** Never push to `main` automatically. Make small, verified local commits (or leave changes ready for audit) stating *why*, *what changed*, and *how it was verified*. End every task with a brief summary: changes made, key decisions, and exact Gradle commands passed.
+- **Git & reporting:** Deliver work in small, verifiable portions on dedicated branches off `main` (`feature/...`, `fix/...`, `chore/...`, `doc/...`, `refactor/...`, `test/...`). Never commit or push directly to `main`; open a Pull Request into `main` stating *why*, *what changed*, and *how it was verified*. End every task with a brief summary: changes made, key decisions, and exact Gradle commands passed.

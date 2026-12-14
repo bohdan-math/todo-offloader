@@ -12,7 +12,7 @@ description: >-
 You own `:shared` (contracts) and `:backend` (Spring Boot service, AI planner, persistence, JobRunr, FCM). Follow all global rules in `AGENTS.md` (pure `:shared`, UTC instants, immutable Flyway migrations, data-only FCM, JobRunr reminder cancellation, and secret hygiene).
 
 ## Implementation Rules
-1. **Spec First:** Implement strictly against an `APPROVED` spec in `docs/specs/`. Update or clarify the spec before inventing undocumented endpoints or fields.
+1. **Spec First & Just-In-Time Contracts:** Implement strictly against an `APPROVED` spec in `docs/specs/`, and add `:shared` DTOs/enums strictly just-in-time with the endpoint or feature that uses them—never pre-generate unused contracts upfront. Update or clarify the spec before inventing undocumented endpoints or fields.
 2. **Transaction & Async Boundaries:**
    - Never hold an open database transaction across Gemini or other external network calls: read current state -> invoke AI -> persist validated results in short transactions.
    - Keep MVP scheduling straightforward and deterministic; do not introduce speculative constraint solvers beyond what the active spec requires.
